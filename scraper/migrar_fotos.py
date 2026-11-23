@@ -77,15 +77,17 @@ def main():
         print("\n  Nenhum imóvel pendente.")
         return
 
-    cursor = col.find(filtro, {"hdnImovel": 1, "fotoUrl": 1})
+    q = col.find(filtro, {"hdnImovel": 1, "fotoUrl": 1})
     if recentes:
-        cursor = cursor.sort("dataInsercao", -1)
-    cursor = cursor.limit(a_migrar or 0)
+        q = q.sort("dataInsercao", -1)
+    # Carrega em memória antes de iterar: evita CursorNotFound quando
+    # os timeouts da Caixa fazem o loop durar mais que o TTL do cursor MongoDB.
+    docs = list(q.limit(a_migrar or 0))
 
     processados = ok = erros = 0
 
     try:
-        for doc in cursor:
+        for doc in docs:
             hdn      = doc["hdnImovel"]
             foto_url = doc.get("fotoUrl", "")
 
