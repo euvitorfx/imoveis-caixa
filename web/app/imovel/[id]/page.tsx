@@ -11,6 +11,7 @@ import { getCorretoresAprovados, Corretor } from "@/lib/corretores";
 import AbrirProcessoBtn from "./AbrirProcessoBtn";
 import SolicitarLaudoBtn from "@/components/SolicitarLaudoBtn";
 import LaudoPopup from "@/components/LaudoPopup";
+import RegistraVisitaImovel from "@/components/RegistraVisitaImovel";
 
 export const revalidate = 3600;
 
@@ -276,6 +277,13 @@ export default async function DetalheImovel({
   return (
     <div className="max-w-4xl mx-auto">
       <LaudoPopup imovelId={imovel._id} />
+      <RegistraVisitaImovel
+        imovelId={imovel._id}
+        hdnImovel={imovel.hdnImovel}
+        cidade={imovel.cidade}
+        estado={imovel.estado}
+        bairro={imovel.bairro}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
