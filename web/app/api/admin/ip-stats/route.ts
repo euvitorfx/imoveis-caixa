@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
   ]);
 
   const totalViews = await db.collection("imovel_views").countDocuments({ em: { $gte: desde } });
-  const totalComIp = porIp.reduce((s: number, r: { views: number }) => s + r.views, 0);
+  const totalComIp = (porIp as { views: number }[]).reduce((s, r) => s + r.views, 0);
 
   return NextResponse.json({
     periodo: { dias, desde },
