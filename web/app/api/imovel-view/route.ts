@@ -42,6 +42,10 @@ export async function POST(req: NextRequest) {
 
     await ensureIndexes(db);
 
+    // IP temporário para auditoria de bots — remover após análise
+    const fwd = req.headers.get("x-forwarded-for");
+    const ip = fwd ? fwd.split(",")[0].trim() : (req.headers.get("x-real-ip") ?? null);
+
     await db.collection("imovel_views").insertOne({
       imovelId,
       hdnImovel: hdnImovel ?? null,
@@ -49,6 +53,7 @@ export async function POST(req: NextRequest) {
       estado,
       bairro: bairro ?? null,
       sessao: sessao === true,
+      ip,
       em: new Date(),
     });
 
